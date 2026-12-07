@@ -1,0 +1,1 @@
+Álbum Breston V5. Abrir index.html con Chrome o Live Server. Una foto por hoja en celular, dos en computadora. Música: versión instrumental propia de Cumpleaños feliz. El motor StPageFlip se carga de jsDelivr; sin Internet se utiliza animación local. No publicado en GitHub.

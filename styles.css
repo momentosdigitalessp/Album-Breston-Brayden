@@ -107,25 +107,41 @@ body.single-view .book-frame.cover-visible .orientation-note{display:block;posit
 body.single-view .showcase:has(.cover-visible){padding-bottom:35px}
 body.single-view.expanded .book-frame.cover-visible .orientation-note,body.compact-landscape .book-frame .orientation-note{display:none}
 
-
-/* V12: desktop only — reserve real space for the heading, album and controls. */
+/* V12: desktop normal view only — more air between title, album and controls. */
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
-  body:not(.single-view):not(.compact-landscape):not(.expanded) .showcase {
-    flex: 1 1 0;
-    min-height: 0;
-    padding: 14px 0 30px;
-    container-type: size;
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .content {
+    padding: 0 18px 10px;
   }
-  body:not(.single-view):not(.compact-landscape):not(.expanded) .book-frame {
-    width: min(100%, 1300px, calc((100dvh - 295px) * 2.8));
-    width: min(100%, 1300px, calc(100cqh * 2.8));
-    height: auto;
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro {
+    padding-top: 14px;
+    margin-bottom: 10px;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro h1 {
+    margin: 10px 0 8px;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro p {
+    margin: 8px 0 0;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .showcase {
+    flex: 1 1 auto;
+    align-items: flex-start;
+    padding: 12px 0 42px;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .book-frame {
+    width: min(calc(100vw - 170px), 1180px, calc((100dvh - 345px) * 2.8));
     aspect-ratio: 2.8;
   }
-  body:not(.single-view):not(.compact-landscape):not(.expanded) .showcase-tip {
-    bottom: 6px;
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .showcase-tip {
+    bottom: 10px;
     margin: 0;
-    line-height: 1.3;
+    line-height: 1.35;
   }
-  body:not(.single-view):not(.compact-landscape):not(.expanded) .toolbar { padding-top: 6px; }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .toolbar {
+    width: min(100%, 620px);
+    padding-top: 10px;
+    gap: 22px;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .secondary-controls {
+    padding-top: 8px;
+  }
 }

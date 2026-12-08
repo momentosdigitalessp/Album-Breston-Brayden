@@ -230,3 +230,67 @@ body.single-view.expanded .book-frame.cover-visible .orientation-note,body.compa
 @media(prefers-reduced-motion:reduce) {
   .toolbar #prev.nav-btn,.toolbar #next.nav-btn,.secondary-controls #music,.secondary-controls #fullscreen {transition:none}
 }
+
+
+/* V17: encabezado editorial de La dulce espera; sin modificar páginas ni controles. */
+.topbar .brand strong {
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-size:12px;font-weight:700;letter-spacing:.34em;color:#44657d;
+  text-shadow:0 1px 0 #ffffffa6;
+}
+.topbar .brand small {
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-size:9px;letter-spacing:.26em;color:#8b9aa4;
+}
+.topbar .edition {
+  font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;
+  font-size:10px;letter-spacing:.18em;color:#95a5af;
+}
+.intro {width:100%;text-align:center;}
+.intro .eyebrow {
+  font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-weight:600;
+  font-size:10px;letter-spacing:.25em;color:#94713d;text-shadow:none;line-height:1.4;
+}
+.intro h1 {
+  font-family:"Baskerville","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+  font-style:italic;font-weight:400;letter-spacing:-.045em;color:#345b73;
+  text-shadow:0 1px 0 #fff9,0 3px 12px #345b7310;line-height:1.08;
+}
+.intro h1::after {
+  content:"";display:block;width:76px;height:1px;margin:7px auto 0;
+  background:linear-gradient(90deg,transparent,#b99a5e 25%,#b99a5e 75%,transparent);
+}
+.intro p {
+  font-family:"Baskerville",Georgia,"Times New Roman",serif;font-style:italic;
+  font-weight:400;font-size:14px;line-height:1.3;letter-spacing:.015em;color:#526c7c;
+}
+@media (min-width:901px) and (hover:hover) and (pointer:fine) {
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro h1 {
+    font-size:clamp(30px,5.8dvh,44px);margin:3px 0 1px;
+  }
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro .eyebrow {font-size:9px}
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro p {font-size:12px;margin:4px 0 0}
+  html:not(:fullscreen) body:not(.single-view):not(.compact-landscape):not(.expanded) .intro h1::after {margin-top:4px}
+}
+@media (orientation:portrait) and (max-width:900px) {
+  body.single-view:not(.expanded) .topbar {justify-content:center;text-align:center;padding:12px 12px 4px;}
+  body.single-view:not(.expanded) .brand {align-items:center;}
+  body.single-view .topbar .brand strong {font-size:10px;letter-spacing:.24em;}
+  body.single-view .topbar .brand small {font-size:7px;letter-spacing:.18em;}
+  body.single-view:not(.expanded) .content {justify-content:center;}
+  body.single-view:not(.expanded) .intro {padding:5px 0 8px;}
+  body.single-view .intro .eyebrow {font-size:8px;letter-spacing:.17em;}
+  body.single-view .intro h1 {font-size:clamp(28px,8.5vw,43px);margin:5px 0 2px;line-height:1.08;}
+  body.single-view .intro h1::after {width:60px;margin-top:5px;}
+  body.single-view .intro p {font-size:11.5px;margin:5px 0 0;padding:0 6px;line-height:1.3;}
+  /* Mantener el título cerca del libro, eliminando el hueco flexible de la vista vertical. */
+  body.single-view:not(.expanded) .showcase {flex:0 0 auto;padding-top:9px;}
+}
+@media (max-height:590px) and (orientation:portrait) and (max-width:900px) {
+  body.single-view:not(.expanded) .topbar {padding:6px 12px 2px;}
+  body.single-view:not(.expanded) .intro {padding:3px 0 5px;}
+  body.single-view .intro h1 {font-size:clamp(25px,7.5vw,30px);margin:3px 0 1px;}
+  body.single-view .intro h1::after {margin-top:3px;}
+  body.single-view .intro p {font-size:10px;margin-top:3px;}
+  body.single-view:not(.expanded) .showcase {padding-top:5px;}
+}

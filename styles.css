@@ -287,3 +287,25 @@ body:not(.single-view) .intro p {
     margin-inline:auto;
   }
 }
+
+
+/* Contraportada editorial de Breston. Reglas aisladas a la última página. */
+.book-back .studio-back{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.7cqh;padding:3.5% 6%;overflow:hidden;text-align:center;container-type:size;background:radial-gradient(ellipse at 48% 33%,#fafcff 0%,#e8f3f8 36%,#b9d4e4 100%);border:2px solid #b99962;box-shadow:inset 0 0 0 4px #eef5f8;color:#3f657c;}
+.studio-back .studio-border{position:absolute;inset:3%;border:1px solid #bc9e658c;pointer-events:none;}
+.studio-back .studio-corner{position:absolute;color:#af8c53;font:400 4.1cqh/1 Georgia,serif;background:#e5f0f6;padding:2px;z-index:1;}
+.studio-back .tl{left:2.2%;top:2.2%}.studio-back .tr{right:2.2%;top:2.2%}.studio-back .bl{left:2.2%;bottom:2.2%}.studio-back .br{right:2.2%;bottom:2.2%}
+.studio-back .studio-thanks,.studio-back .studio-signature{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;z-index:2;gap:1.6cqh;flex:none;}
+.studio-back .studio-star{font:400 4.8cqh/1 Georgia,serif;color:#ad8b50;}
+.studio-back .studio-thanks small,.studio-back .studio-credit,.studio-back .studio-small{font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-weight:600;font-size:2.6cqh;letter-spacing:.19em;color:#92703d;line-height:1.3;}
+.studio-back .studio-thanks strong{font:italic 400 11cqh/1.06 "Baskerville","Palatino Linotype",Georgia,serif;letter-spacing:-.04em;color:#345b73;}
+.studio-back .studio-name{font:400 4.2cqh/1.2 Georgia,serif;color:#426982;}
+.studio-back .studio-thanks p{margin:0;max-width:90%;font:italic 3.7cqh/1.35 Georgia,serif;color:#536f80;}
+.studio-back .studio-rule{display:flex;align-items:center;gap:7px;width:50%;font:3.4cqh/1 Georgia,serif;color:#b2945e;flex:none;}
+.studio-back .studio-rule:before,.studio-back .studio-rule:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b2945e)}.studio-back .studio-rule:after{transform:rotate(180deg)}
+.studio-back .studio-signature{gap:1.2cqh;}
+.studio-back .studio-emblem{width:21cqh;line-height:0;filter:drop-shadow(0 2px 2px #8b6b3530);}
+.studio-back .studio-emblem svg{width:100%;height:auto;display:block;}
+.studio-back .studio-wordmark{font:400 7cqh/1 "Baskerville","Palatino Linotype",Georgia,serif;letter-spacing:-.035em;color:#345b73;white-space:nowrap;}
+.studio-back .studio-wordmark i{font-size:.78em;color:#997441;}
+.studio-back .studio-slogan{font:italic 3.6cqh/1.2 Georgia,serif;color:#526d7f;}
+.studio-back .studio-small{font-size:2.2cqh;letter-spacing:.2em;margin-top:1cqh;}

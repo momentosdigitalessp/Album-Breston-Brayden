@@ -374,3 +374,43 @@ body:not(.single-view) .intro p {
 @keyframes partyFall{0%{transform:translate3d(-8px,-150px,0) rotate(var(--tilt));opacity:0}8%{opacity:1}35%{transform:translate3d(var(--drift),30dvh,0) rotate(calc(var(--tilt)*-.7))}70%{transform:translate3d(calc(var(--drift)*-.4),72dvh,0) rotate(var(--tilt));opacity:1}100%{transform:translate3d(var(--drift),calc(100dvh + 100px),0) rotate(calc(var(--tilt)*-.5));opacity:0}}
 @keyframes partySpin{from{transform:rotateY(-35deg) rotateZ(-14deg)}to{transform:rotateY(50deg) rotateZ(16deg)}}
 @media(prefers-reduced-motion:reduce){#breston-celebration{display:none}}
+
+
+/* V23: celebración móvil con medidas explícitas y sin dependencia de dvh. */
+#breston-celebration.party-mobile {
+  contain:none;z-index:2147483000;position:fixed;top:0;right:0;bottom:0;left:0;
+  width:100%;height:100%;overflow:hidden;pointer-events:none;
+  -webkit-transform:translateZ(0);transform:translateZ(0);
+}
+#breston-celebration.party-mobile .party-balloon,
+#breston-celebration.party-mobile .party-ribbon {
+  -webkit-animation-name:partyMobileFall;animation-name:partyMobileFall;
+  -webkit-animation-duration:var(--duration);animation-duration:var(--duration);
+  -webkit-animation-delay:var(--delay);animation-delay:var(--delay);
+  -webkit-animation-timing-function:linear;animation-timing-function:linear;
+  -webkit-animation-fill-mode:both;animation-fill-mode:both;
+  height:var(--particle-height);
+}
+@-webkit-keyframes partyMobileFall {
+  0%{-webkit-transform:translate3d(0,-120px,0) rotate(var(--tilt));opacity:0}
+  10%{opacity:1}
+  40%{-webkit-transform:translate3d(var(--drift),var(--mid-y),0) rotate(var(--tilt-reverse))}
+  75%{-webkit-transform:translate3d(var(--drift-reverse),var(--low-y),0) rotate(var(--tilt));opacity:1}
+  100%{-webkit-transform:translate3d(var(--drift),var(--end-y),0) rotate(var(--tilt-reverse));opacity:0}
+}
+@keyframes partyMobileFall {
+  0%{transform:translate3d(0,-120px,0) rotate(var(--tilt));opacity:0}
+  10%{opacity:1}
+  40%{transform:translate3d(var(--drift),var(--mid-y),0) rotate(var(--tilt-reverse))}
+  75%{transform:translate3d(var(--drift-reverse),var(--low-y),0) rotate(var(--tilt));opacity:1}
+  100%{transform:translate3d(var(--drift),var(--end-y),0) rotate(var(--tilt-reverse));opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #breston-celebration.party-mobile.party-still{display:block}
+  #breston-celebration.party-mobile.party-still .party-balloon,
+  #breston-celebration.party-mobile.party-still .party-ribbon{
+    animation:none!important;-webkit-animation:none!important;
+    top:var(--still-y);transform:rotate(var(--tilt));opacity:.9;
+  }
+  #breston-celebration.party-mobile.party-still .party-ribbon svg{animation:none!important}
+}

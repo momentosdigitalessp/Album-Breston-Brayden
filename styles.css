@@ -309,3 +309,31 @@ body:not(.single-view) .intro p {
 .studio-back .studio-wordmark i{font-size:.78em;color:#997441;}
 .studio-back .studio-slogan{font:italic 3.6cqh/1.2 Georgia,serif;color:#526d7f;}
 .studio-back .studio-small{font-size:2.2cqh;letter-spacing:.2em;margin-top:1cqh;}
+
+
+/* V20: aplicar en celular las tipografías editoriales ya aprobadas en escritorio.
+   Solo propiedades tipográficas; preservar dimensiones, márgenes y distribución. */
+@media (orientation:portrait) and (max-width:900px) {
+  body .topbar .brand strong {
+    font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+    font-weight:700;letter-spacing:.24em;color:#44657d;
+    text-shadow:0 1px 0 #ffffffa6;
+  }
+  body .topbar .brand small {
+    font-family:"Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+    letter-spacing:.18em;color:#8b9aa4;
+  }
+  body .intro .eyebrow {
+    font-family:"Avenir Next","Segoe UI",Arial,sans-serif;
+    font-weight:600;letter-spacing:.17em;color:#94713d;text-shadow:none;
+  }
+  body .intro h1,body.single-view .intro h1 {
+    font-family:"Baskerville","Palatino Linotype","Book Antiqua",Georgia,"Times New Roman",serif;
+    font-style:italic;font-weight:400;letter-spacing:-.045em;color:#345b73;
+    text-align:center;text-shadow:0 1px 0 #fff9,0 3px 12px #345b7310;
+  }
+  body .intro p,body.single-view .intro p {
+    font-family:"Baskerville",Georgia,"Times New Roman",serif;
+    font-style:italic;font-weight:400;letter-spacing:.015em;color:#526c7c;
+  }
+}

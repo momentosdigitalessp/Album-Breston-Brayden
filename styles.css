@@ -337,3 +337,28 @@ body:not(.single-view) .intro p {
     font-style:italic;font-weight:400;letter-spacing:.015em;color:#526c7c;
   }
 }
+
+
+/* V21: fuente web editorial para el encabezado móvil, sin cambiar la composición V16. */
+@media (orientation:portrait) and (max-width:900px) {
+  body.single-view .intro h1, body .intro h1 {
+    font-family:"Tinos","Times New Roman",Georgia,serif;
+    font-style:italic;font-weight:400;
+    letter-spacing:-.045em;color:#345b73;
+    text-align:center;
+    position:relative;
+  }
+  body.single-view .intro h1::after {
+    content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);
+    width:60px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,transparent,#b99a5e 25%,#b99a5e 75%,transparent);
+  }
+  body.single-view .intro p, body .intro p {
+    font-family:"Tinos","Times New Roman",Georgia,serif;
+    font-style:italic;font-weight:400;letter-spacing:.015em;color:#526c7c;
+  }
+  body.single-view .intro .eyebrow {
+    font-family:"Avenir Next","Segoe UI",Arial,sans-serif;font-weight:600;
+    letter-spacing:.25em;color:#94713d;
+  }
+}

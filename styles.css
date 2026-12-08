@@ -169,3 +169,64 @@ body.single-view.expanded .book-frame.cover-visible .orientation-note,body.compa
 .book-back .back-art b {
   margin: 0;
 }
+
+
+/* V16: exclusivamente los cuatro botones, acabado 3D compacto de La dulce espera V6. */
+.toolbar #prev.nav-btn,.toolbar #next.nav-btn,.secondary-controls #music,.secondary-controls #fullscreen {
+  position:relative;
+  border:1px solid #b8c8d2;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff 0%,#f4f8fb 48%,#dbe7ef 100%);
+  color:#547088;
+  font-family:"Avenir Next","Segoe UI",Arial,sans-serif;
+  font-weight:700;
+  letter-spacing:.02em;
+  box-shadow:0 8px 14px rgba(63,95,122,.13),0 3px 0 #c6d6e0,inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(122,151,174,.22);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+  overflow:hidden;
+  isolation:isolate;
+}
+.toolbar #prev.nav-btn,.toolbar #next.nav-btn {
+  width:min(100%,158px);
+  justify-self:center;
+  min-height:39px;
+  padding:7px 11px;
+  font-size:12px;
+}
+.toolbar #next.nav-btn {
+  color:#fff;
+  border-color:#6e9ab8;
+  background:linear-gradient(180deg,#8bb3cd 0%,#6f99b5 52%,#4d7695 100%);
+  box-shadow:0 9px 15px rgba(71,111,141,.23),0 3px 0 #4f7390,inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(33,63,86,.18);
+}
+.secondary-controls #music,.secondary-controls #fullscreen {
+  min-height:35px;
+  padding:6px 10px;
+  border-radius:11px;
+  font-size:10.5px;
+}
+.secondary-controls #music>span:first-child,.secondary-controls #fullscreen>span:first-child {font-size:16px}
+.toolbar #prev.nav-btn::before,.toolbar #next.nav-btn::before,.secondary-controls #music::before,.secondary-controls #fullscreen::before {
+  content:"";position:absolute;inset:1px 1px auto;height:45%;border-radius:10px 10px 8px 8px;
+  background:linear-gradient(180deg,#ffffff80,transparent);pointer-events:none;z-index:-1;
+}
+.toolbar #next.nav-btn::before {background:linear-gradient(180deg,#ffffff40,transparent)}
+@media(hover:hover) and (pointer:fine) {
+  .toolbar #prev.nav-btn:hover:not(:disabled),.toolbar #next.nav-btn:hover:not(:disabled),.secondary-controls #music:hover,.secondary-controls #fullscreen:hover {transform:translateY(-2px);filter:saturate(1.06) brightness(1.02)}
+}
+.toolbar #prev.nav-btn:active:not(:disabled),.toolbar #next.nav-btn:active:not(:disabled),.secondary-controls #music:active,.secondary-controls #fullscreen:active {
+  transform:translateY(2px);box-shadow:0 4px 7px rgba(63,95,122,.12),0 1px 0 #c6d6e0,inset 0 2px 4px rgba(72,103,129,.12);
+}
+.toolbar #prev.nav-btn:disabled,.toolbar #next.nav-btn:disabled {opacity:.48;cursor:default;box-shadow:0 3px 7px rgba(63,95,122,.07),0 2px 0 #d7e2e8,inset 0 1px 0 rgba(255,255,255,.65)}
+@media(max-width:720px),(orientation:portrait) and (max-width:900px) {
+  .toolbar #prev.nav-btn,.toolbar #next.nav-btn {min-height:37px;padding:6px 7px;font-size:11px;border-radius:11px;width:min(100%,128px)}
+  .secondary-controls #music,.secondary-controls #fullscreen {min-height:33px;padding:5px 9px;font-size:10px;border-radius:10px}
+  .secondary-controls #music>span:first-child,.secondary-controls #fullscreen>span:first-child {font-size:15px}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .toolbar #prev.nav-btn,.toolbar #next.nav-btn {min-height:30px;padding:4px 8px;font-size:11px}
+  .secondary-controls #music,.secondary-controls #fullscreen {min-height:28px;padding:4px 8px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .toolbar #prev.nav-btn,.toolbar #next.nav-btn,.secondary-controls #music,.secondary-controls #fullscreen {transition:none}
+}
